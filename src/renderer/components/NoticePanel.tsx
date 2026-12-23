@@ -8,20 +8,23 @@ import { t } from '../i18n/pt-BR'
 
 const panels: Record<TabId, () => JSX.Element> = { news: NewsTab, rules: RulesTab, updates: UpdatesTab }
 
+/* Every row starts on the same 28px left edge: title, tabs and list cards. */
 export function NoticePanel(): JSX.Element {
   const [tab, setTab] = useState<TabId>('news')
   const Panel = panels[tab]
   return (
-    <div data-testid="notice-panel" className="steel absolute left-[540px] top-[30px] flex h-[470px] w-[460px] flex-col border-l border-black">
-      <div className="flex items-center justify-between px-7 pt-6">
-        <h2 className="font-title text-[24px] font-bold tracking-wide text-white">{t.noticeTitle}</h2>
-        <span className="chip-red rounded-[2px] px-2.5 py-1 text-[10px] font-semibold tracking-wider text-white">{t.more}</span>
+    <div data-testid="notice-panel" className="steel absolute left-[540px] top-[30px] flex h-[470px] w-[460px] flex-col border-l border-black px-7">
+      <div className="flex items-center justify-between pt-6">
+        <h2 className="font-display text-[23px] font-bold uppercase leading-none tracking-[0.16em] text-white">{t.noticeTitle}</h2>
+        <button className="rounded-[3px] border border-gold/50 bg-gold/[0.06] px-3 py-[5px] font-display text-[11px] font-semibold uppercase leading-none tracking-[0.18em] text-gold-light transition-all duration-300 ease-in-out hover:border-gold-light hover:bg-gold/[0.16] hover:text-white">
+          {t.more}
+        </button>
       </div>
-      <div className="bronze-line mx-7 mt-4 h-px" />
+      <div className="mt-4 h-px bg-gradient-to-r from-bronze-light/70 via-bronze/40 to-transparent" />
       <Tabs value={tab} onChange={setTab} />
-      <div data-testid="tab-viewport" className="mx-7 mb-4 mt-2 min-h-0 flex-1 overflow-hidden">
+      <div data-testid="tab-viewport" className="mb-5 mt-3 min-h-0 flex-1 overflow-hidden">
         <AnimatePresence mode="wait" initial={false}>
-          <motion.div key={tab} role="tabpanel" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.18 }} className="h-full overflow-y-auto pr-2">
+          <motion.div key={tab} role="tabpanel" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.2, ease: 'easeInOut' }} className="h-full overflow-y-auto pr-2">
             <Panel />
           </motion.div>
         </AnimatePresence>

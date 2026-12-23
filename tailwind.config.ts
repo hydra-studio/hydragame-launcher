@@ -13,7 +13,7 @@ export default {
         ember: '#ff7a2f',
         gold: { DEFAULT: '#c9a45c', light: '#f0d58a', dark: '#8a6d33' }
       },
-      fontFamily: { title: ['Cinzel', 'serif'], body: ['Inter', 'system-ui', 'sans-serif'] }
+      fontFamily: { title: ['Cinzel', 'serif'], display: ['"Barlow Condensed"', 'Inter', 'sans-serif'], body: ['Inter', 'system-ui', 'sans-serif'] }
     }
   }
 } satisfies Config
